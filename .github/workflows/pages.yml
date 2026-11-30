@@ -1,0 +1,140 @@
+name: Verify and Deploy Static Site to GitHub Pages
+
+on:
+  push:
+    branches: ["master"]
+  pull_request:
+    branches: ["master"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify static site structure, links, and allowlist
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          import sys
+          from pathlib import Path
+
+          root = Path(".")
+          required = [
+              ".nojekyll",
+              "index.html",
+              "404.html",
+              "sw.js",
+              "robots.txt",
+              "sitemap.xml",
+              "LICENSE",
+              "README.md",
+              "assets/styles.css",
+              "assets/app.js",
+              "assets/favicon.svg",
+          ]
+          missing = [p for p in required if not (root / p).is_file()]
+          if missing:
+              sys.exit(f"Missing required files: {missing}")
+
+          forbidden_files = [
+              "CNAME",
+              "ads.txt",
+              "_config.yml",
+              "Gemfile",
+              "package.json",
+              ".github/workflows/jekyll.yml",
+          ]
+          present_forbidden = [p for p in forbidden_files if (root / p).exists()]
+          if present_forbidden:
+              sys.exit(f"Legacy files must not exist: {present_forbidden}")
+
+          ds_store = [str(p) for p in root.rglob(".DS_Store")]
+          if ds_store:
+              sys.exit(f"Found forbidden .DS_Store files: {ds_store}")
+
+          html_text = (root / "index.html").read_text(encoding="utf-8")
+          ids = set(re.findall(r'\bid="([^"]+)"', html_text))
+          hrefs = re.findall(r'\b(?:href|src)="([^"]+)"', html_text)
+
+          allowed_exact = {
+              "https://atomspeak.github.io/",
+              "https://atomspeak.github.io/?lang=en",
+              "https://atomspeak.github.io/?lang=zh",
+              "https://github.com/Atomspeak/atomspeak-kdna",
+              "https://github.com/Atomspeak/atomspeak-kdna/issues",
+              "https://aikdna.com/",
+              "https://aikdna.cn/",
+              "https://github.com/aikdna/kdna",
+              "https://github.com/aikdna/kdna-cli",
+              "https://github.com/aikdna/kdna-reader-releases",
+              "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+              "https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans",
+              "mailto:hi@aikdna.com",
+          }
+          allowed_prefixes = (
+              "https://github.com/Atomspeak/atomspeak-kdna/blob/main/",
+          )
+
+          for ref in hrefs:
+              if ref.startswith("#"):
+                  target = ref[1:]
+                  if target and target not in ids:
+                      sys.exit(f"Broken in-page anchor: {ref}")
+              elif ref.startswith(("http://", "https://", "mailto:")):
+                  if ref not in allowed_exact and not any(ref.startswith(p) for p in allowed_prefixes):
+                      sys.exit(f"External URL outside allowlist: {ref}")
+              elif not ref.startswith(("data:", "javascript:")):
+                  clean_path = ref.lstrip("/").split("?")[0].split("#")[0]
+                  if clean_path and not (root / clean_path).exists():
+                      sys.exit(f"Broken local asset reference: {ref}")
+
+          if re.search(r'<script[^>]+src="https?://', html_text):
+              sys.exit("External scripts are forbidden in zero-CDN static mode")
+          if re.search(r'<link[^>]+rel="stylesheet"[^>]+href="https?://', html_text):
+              sys.exit("External stylesheets/fonts are forbidden in zero-CDN static mode")
+
+          print("Static verification passed: structure, local links, anchors, and external allowlist OK.")
+          PY
+
+  deploy:
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: verify
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Assemble clean publish directory
+        run: |
+          rm -rf _site
+          mkdir -p _site
+          cp -R .nojekyll index.html 404.html sw.js robots.txt sitemap.xml assets _site/
+
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

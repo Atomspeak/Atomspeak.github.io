@@ -1,69 +1,49 @@
-# 极简沟通 | Atomspeak
+# 极简沟通 · Atomspeak
 
-> 不是学得更多，而是懂得更少但更深
+> 《极简沟通》（*Minimalist Communication*）中英双语官方静态主页。  
+> Official bilingual static homepage for *Minimalist Communication* by **Zhang Ling (张零)**.
 
-## 关于极简沟通
+- **在线访问 / Live Site**：[https://atomspeak.github.io/](https://atomspeak.github.io/)（英文直达：[https://atomspeak.github.io/?lang=en](https://atomspeak.github.io/?lang=en)）
+- **开源判断资产 / Open `.kdna` Judgment Asset (`v1.0.0`)**：[https://github.com/Atomspeak/atomspeak-kdna](https://github.com/Atomspeak/atomspeak-kdna)
+- **开放格式与阅读器 / KDNA Format & Reader**：[https://aikdna.com/](https://aikdna.com/)（国内镜像：[https://aikdna.cn/](https://aikdna.cn/)）
 
-**极简沟通** 是一套让艰难复杂的沟通化繁为简的方法论。
+---
 
-真正让我们重视沟通的，从来不是沟通本身，而是我们生命中那些重要的人和关系。极简沟通的起点，不是教你如何说话，而是帮你回到那个核心问题：你真正想要的是什么？
+## 架构特点 · Architecture
 
-## 核心理念
+- **零构建纯静态（Zero-Build Static）**：纯原生 HTML5、CSS3 与轻量无依赖 JavaScript，无外部字体或第三方 CDN 依赖，全球与中国大陆均可瞬时直开。
+- **即时中英双语（Bilingual `zh-CN` / `en`）**：默认简体中文，支持顶栏一键切换、URL `?lang=en` / `?lang=zh` 参数直达与本地偏好记忆，同步切换页面元信息、全部章节与 3 张内联精绘 SVG 模型图示。
+- **自动化部署（GitHub Actions Pages）**：通过 `.github/workflows/pages.yml` 监听 `master` 分支，先执行静态校验与外链白名单检查，再部署纯静态产物至 GitHub Pages；内置自注销 `sw.js` 清理历史缓存。
 
-极简沟通从众多影响沟通的因素中，选择了三个关键因素：**信念、对象、需求**。
+## 目录结构 · Repository Layout
 
-| 关键因素 | 为什么关键 | 对应工具 |
-|---------|-----------|---------|
-| 信念 | 决定信息的解释和表达方式 | 核心原则 |
-| 对象 | 影响信息的接收效果 | 状态象限 |
-| 需求 | 决定沟通的目的和策略 | 目标模型 |
-
-## 三剑客工具
-
-- **核心原则**：帮你建立正确的信念根基，赢在起点
-- **状态象限**：让你从自己的世界走出来，创造好过程
-- **目标模型**：帮你洞悉沟通的本质需求，实现目标
-
-三个工具独立完整，既可以独立使用，也可以组合使用。就像瑞士军刀，每个功能都完整有效，组合起来更加强大。
-
-## ACE系统
-
-ACE系统是让"三剑客"工具从知识变成能力的转化方法：
-
-- **A**ssess（评估）：获取关键信息
-- **C**hoose（选择）：做出正确决策
-- **E**stablish（创建）：实现期待结果
-
-**目标不是让你记住工具，而是让你忘掉工具——因为工具已经成为了你的一部分。**
-
-## 适用场景
-
-极简沟通特别适用于五种艰难复杂的沟通场景：
-
-1. 强烈的负向情绪
-2. 彼此的立场对立
-3. 双方认知差异大
-4. 遭遇他人的排斥
-5. 处于劣势的地位
-
-**能应对最难，自然能应对简单；能在暴风雨中航行，自然能在平静的湖面滑行。**
-
-## 博客运行
-
-本博客基于 Jekyll 构建，访问地址：[https://atomspeak.github.io](https://atomspeak.github.io)
-
-### 本地运行
-
-```bash
-# 安装依赖
-bundle install
-
-# 启动服务
-bundle exec jekyll serve
+```text
+.
+├── .github/workflows/pages.yml  # 静态校验 + GitHub Pages 自动部署（master）
+├── .nojekyll                    # 禁用 Jekyll 构建
+├── index.html                   # 中英双语旗舰主页与 3 张内联 SVG 模型图
+├── 404.html                     # 双语 404 回导页
+├── sw.js                        # 清理旧站 Service Worker 缓存的自注销脚本
+├── robots.txt                   # 爬虫规则
+├── sitemap.xml                  # 站点地图
+├── assets/
+│   ├── styles.css               # 瑞士现代主义编辑设计系统样式
+│   ├── app.js                   # 双语切换、响应式导航、CLI 一键复制与动效控制
+│   └── favicon.svg              # 矢量站点图标
+├── LICENSE                      # CC BY-NC-SA 4.0 + 张零独家商业版权声明
+└── README.md
 ```
 
-本地启动后访问 `http://localhost:4000` 查看博客。
+## 本地预览 · Local Preview
 
-## License
+任意静态文件服务器均可直接预览，无需安装依赖：
 
-Apache License 2.0.
+```bash
+python3 -m http.server 8080
+# 打开 http://127.0.0.1:8080/ （中文）或 http://127.0.0.1:8080/?lang=en （英文）
+```
+
+## 版权与许可 · License
+
+- **《极简沟通》全部原创内容与模型图示**：依据 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 免费非商业开源；**全部著作权与独家商业版权归原作者张零（Zhang Ling）独有**。商业授权与合规联系：`hi@aikdna.com`。
+- 完整许可与第三方归功说明见 [LICENSE](./LICENSE)。
