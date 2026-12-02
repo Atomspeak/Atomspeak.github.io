@@ -13,10 +13,12 @@ Copyright (c) 2026 张零 (Zhang Ling). All rights reserved.
    诚实边界声明以及全部内联模型图示与视觉结构编排）的全部著作权与**独家商业版权**归原作者
    **张零（Zhang Ling）**独有。
 
-2. 免费非商业开源授权（CC BY-NC-SA 4.0）
+2. 免费非商业公开共享许可（CC BY-NC-SA 4.0）
    除另有明确注明外，本网站所载《极简沟通》原创内容依据《知识共享 署名-非商业性使用-
    相同方式共享 4.0 国际许可协议》（Creative Commons Attribution-NonCommercial-
-   ShareAlike 4.0 International，简称 `CC BY-NC-SA 4.0`）向公众免费开放：
+   ShareAlike 4.0 International，简称 `CC BY-NC-SA 4.0`）向公众免费非商业开放（注：因含
+   非商业限制条款，本内容许可属于免费非商业公开共享许可，不称作 OSI 定义下的商业开源许可；
+   底层 `.kdna` 协议与 AIKDNA 工具链另行采用 OSI 认可的 Apache-2.0 开源许可）：
 
    - 你可以自由地：
      - 共享：以任何媒介或格式复制、发行本作品，用于个人学习、非商业研究与公益/社区交流；
@@ -61,10 +63,14 @@ English Copyright & License Notice
    off-stage scaffold, thirteen-year lineage, boundary statements, and inline model
    diagrams—belong solely to the author, **Zhang Ling (张零)**.
 
-2. Free Non-Commercial Open License (CC BY-NC-SA 4.0)
-   Unless otherwise noted, all *Minimalist Communication* content is licensed to the
-   public under the **Creative Commons Attribution-NonCommercial-ShareAlike 4.0
-   International License (`CC BY-NC-SA 4.0`)**:
+2. Free Non-Commercial Public License (CC BY-NC-SA 4.0)
+   Unless otherwise noted, all *Minimalist Communication* content is made publicly
+   available for free non-commercial use under the **Creative Commons Attribution-
+   NonCommercial-ShareAlike 4.0 International License (`CC BY-NC-SA 4.0`)** (note:
+   because `CC BY-NC-SA 4.0` restricts commercial use, it is a free non-commercial
+   open-access content license rather than an OSI-defined open-source license; the
+   underlying `.kdna` specification and AIKDNA toolchain are separately open-sourced
+   under Apache-2.0):
    - You are free to copy, redistribute, study, and adapt this work for non-commercial
    purposes;
    - Under the following terms:

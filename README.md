@@ -4,7 +4,7 @@
 > Official bilingual static homepage for *Minimalist Communication* by **Zhang Ling (张零)**.
 
 - **在线访问 / Live Site**：[https://atomspeak.github.io/](https://atomspeak.github.io/)（英文直达：[https://atomspeak.github.io/?lang=en](https://atomspeak.github.io/?lang=en)）
-- **开源判断资产 / Open `.kdna` Judgment Assets (`v1.0.1` · `zh-CN` & `en`)**：[https://github.com/Atomspeak/atomspeak-kdna](https://github.com/Atomspeak/atomspeak-kdna)（[English README](https://github.com/Atomspeak/atomspeak-kdna/blob/main/README.en.md) · `@aikdna/kdna-cli@0.47.0` · `@aikdna/kdna-mcp-server@0.8.5`）
+- **公开判断资产 / Public `.kdna` Judgment Assets (`v1.0.2` · `zh-CN` & `en`)**：[https://github.com/Atomspeak/atomspeak-kdna](https://github.com/Atomspeak/atomspeak-kdna)（[English README](https://github.com/Atomspeak/atomspeak-kdna/blob/main/README.en.md) · `CC BY-NC-SA 4.0` 免费非商业公开共享；底层协议与 `@aikdna/kdna-cli@0.47.0` / `@aikdna/kdna-mcp-server@0.8.5` 属 `Apache-2.0` 开源）
 - **开放格式与阅读器 / KDNA Format & Reader**：[https://aikdna.com/](https://aikdna.com/)（国内镜像：[https://aikdna.cn/](https://aikdna.cn/)）
 
 ---
@@ -45,5 +45,5 @@ python3 -m http.server 8080
 
 ## 版权与许可 · License
 
-- **《极简沟通》全部原创内容与模型图示**：依据 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 免费非商业开源；**全部著作权与独家商业版权归原作者张零（Zhang Ling）独有**。商业授权与合规联系：`hi@aikdna.com`。
-- 完整许可与第三方归功说明见 [LICENSE](./LICENSE)。
+- **《极简沟通》全部原创内容与模型图示**：依据 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 免费非商业公开发布与署名共享（因含非商业限制条款，属于免费非商业开放内容许可，不称作 OSI 定义下的商业开源许可）；**全部著作权与独家商业版权归原作者张零（Zhang Ling）独有**。商业授权与合规联系：`hi@aikdna.com`。
+- **底层协议与站点代码区隔**：`.kdna` 开放文件格式规范与 AIKDNA 参考工具链另由各自独立仓库依据 OSI 认可的 `Apache-2.0` 开源许可治理；本仓库纯展示基础设施代码单独适用 MIT 许可。完整许可与第三方归功说明见 [LICENSE](./LICENSE)。
