@@ -82,6 +82,7 @@ jobs:
               "https://github.com/aikdna/kdna",
               "https://github.com/aikdna/kdna-cli",
               "https://github.com/aikdna/kdna-reader-releases",
+              "https://github.com/aikdna/kdna-reader-releases/releases/tag/v0.3.6-build32",
               "https://creativecommons.org/licenses/by-nc-sa/4.0/",
               "https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans",
               "mailto:hi@aikdna.com",
