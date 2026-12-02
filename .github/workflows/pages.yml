@@ -66,8 +66,10 @@ jobs:
               sys.exit(f"Found forbidden .DS_Store files: {ds_store}")
 
           html_text = (root / "index.html").read_text(encoding="utf-8")
+          nf_text = (root / "404.html").read_text(encoding="utf-8")
           ids = set(re.findall(r'\bid="([^"]+)"', html_text))
-          hrefs = re.findall(r'\b(?:href|src)="([^"]+)"', html_text)
+          hrefs = re.findall(r'\b(?:href|src|data-href-zh|data-href-en)="([^"]+)"', html_text)
+          nf_hrefs = re.findall(r'\b(?:href|src|data-href-zh|data-href-en)="([^"]+)"', nf_text)
 
           allowed_exact = {
               "https://atomspeak.github.io/",
@@ -86,9 +88,10 @@ jobs:
           }
           allowed_prefixes = (
               "https://github.com/Atomspeak/atomspeak-kdna/blob/main/",
+              "https://github.com/Atomspeak/atomspeak-kdna/raw/main/",
           )
 
-          for ref in hrefs:
+          for ref in hrefs + nf_hrefs:
               if ref.startswith("#"):
                   target = ref[1:]
                   if target and target not in ids:
@@ -101,10 +104,11 @@ jobs:
                   if clean_path and not (root / clean_path).exists():
                       sys.exit(f"Broken local asset reference: {ref}")
 
-          if re.search(r'<script[^>]+src="https?://', html_text):
-              sys.exit("External scripts are forbidden in zero-CDN static mode")
-          if re.search(r'<link[^>]+rel="stylesheet"[^>]+href="https?://', html_text):
-              sys.exit("External stylesheets/fonts are forbidden in zero-CDN static mode")
+          for page_text in (html_text, nf_text):
+              if re.search(r'<script[^>]+src="https?://', page_text):
+                  sys.exit("External scripts are forbidden in zero-CDN static mode")
+              if re.search(r'<link[^>]+rel="stylesheet"[^>]+href="https?://', page_text):
+                  sys.exit("External stylesheets/fonts are forbidden in zero-CDN static mode")
 
           print("Static verification passed: structure, local links, anchors, and external allowlist OK.")
           PY

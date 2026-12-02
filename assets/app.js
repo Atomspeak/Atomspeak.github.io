@@ -8,7 +8,7 @@
       htmlLang: 'zh-CN',
       title: '极简沟通 · Atomspeak — 以「选择」为核心的沟通判断与自我修炼系统',
       description:
-        '张零历时十三年原创的《极简沟通》体系主页：涵盖三大困局、间隙三问、核心原则、状态象限、目标模型、ACE 台下训练边界，以及面向人类与 AI Agent 的开源 .kdna 判断资产 v1.0.0。',
+        '张零历时十三年原创的《极简沟通》体系主页：涵盖三大困局、间隙三问、核心原则、状态象限、目标模型、ACE 台下训练边界，以及中英双语 1:1 同构的开源 .kdna 判断资产 v1.0.1。',
       notFoundTitle: '页面未找到 (404) · 极简沟通 Atomspeak',
       navLabel: '主导航',
       footerNavLabel: '页脚链接',
@@ -16,7 +16,7 @@
       menuLabel: '切换导航菜单',
       langToggleText: 'EN',
       langToggleAria: 'Switch page language to English',
-      copyAria: '复制 KDNA CLI 两步闭合读取命令',
+      copyAria: '复制 KDNA CLI 0.47.0 两步闭合读取命令',
       copied: '已复制',
       copyFailed: '复制失败',
       pauseMotion: '暂停图示动效',
@@ -29,7 +29,7 @@
       htmlLang: 'en',
       title: 'Minimalist Communication · Atomspeak — A Judgment & Self-Cultivation System Centered on Choice',
       description:
-        'Official home of Minimalist Communication by Zhang Ling: thirteen years of original work covering the Three Traps, the Three Live Questions, three independent tools, off-stage ACE practice, and the open-source .kdna judgment asset v1.0.0.',
+        'Official home of Minimalist Communication by Zhang Ling: thirteen years of original work covering the Three Traps, the Three Live Questions, three independent tools, off-stage ACE practice, and the bilingual open-source .kdna judgment assets v1.0.1.',
       notFoundTitle: 'Page Not Found (404) · Minimalist Communication Atomspeak',
       navLabel: 'Primary',
       footerNavLabel: 'Footer',
@@ -37,7 +37,7 @@
       menuLabel: 'Toggle menu',
       langToggleText: '中文',
       langToggleAria: '切换页面语言至简体中文',
-      copyAria: 'Copy KDNA CLI quickstart commands',
+      copyAria: 'Copy KDNA CLI 0.47.0 quickstart commands',
       copied: 'Copied',
       copyFailed: 'Copy failed',
       pauseMotion: 'Pause diagram motion',
@@ -96,6 +96,11 @@
 
     const copyBtn = document.querySelector('.copy-button');
     if (copyBtn) copyBtn.setAttribute('aria-label', meta.copyAria);
+
+    document.querySelectorAll('a[data-href-zh][data-href-en]').forEach((link) => {
+      const targetHref = normalized === 'en' ? link.dataset.hrefEn : link.dataset.hrefZh;
+      if (targetHref) link.setAttribute('href', targetHref);
+    });
 
     const svgMap = {
       'svg-principles': meta.svgPrinciples,

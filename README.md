@@ -4,7 +4,7 @@
 > Official bilingual static homepage for *Minimalist Communication* by **Zhang Ling (张零)**.
 
 - **在线访问 / Live Site**：[https://atomspeak.github.io/](https://atomspeak.github.io/)（英文直达：[https://atomspeak.github.io/?lang=en](https://atomspeak.github.io/?lang=en)）
-- **开源判断资产 / Open `.kdna` Judgment Asset (`v1.0.0`)**：[https://github.com/Atomspeak/atomspeak-kdna](https://github.com/Atomspeak/atomspeak-kdna)
+- **开源判断资产 / Open `.kdna` Judgment Assets (`v1.0.1` · `zh-CN` & `en`)**：[https://github.com/Atomspeak/atomspeak-kdna](https://github.com/Atomspeak/atomspeak-kdna)（[English README](https://github.com/Atomspeak/atomspeak-kdna/blob/main/README.en.md) · `@aikdna/kdna-cli@0.47.0` · `@aikdna/kdna-mcp-server@0.8.5`）
 - **开放格式与阅读器 / KDNA Format & Reader**：[https://aikdna.com/](https://aikdna.com/)（国内镜像：[https://aikdna.cn/](https://aikdna.cn/)）
 
 ---
