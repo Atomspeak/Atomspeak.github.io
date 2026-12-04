@@ -8,7 +8,7 @@
       htmlLang: 'zh-CN',
       title: '极简沟通 · Atomspeak — 以「选择」为核心的沟通判断与自我修炼系统',
       description:
-        '张零历时十三年原创的《极简沟通》体系主页：涵盖三大困局、间隙三问、核心原则、状态象限、目标模型、ACE 台下训练边界，以及中英双语 1:1 同构的公开 .kdna 判断资产 v1.0.2（CC BY-NC-SA 4.0 非商业署名共享，保留独家商业版权）。',
+        '张零历时十三年原创的《极简沟通》体系主页：涵盖三大困局、间隙三问、核心原则、状态象限、目标模型、ACE 台下训练边界，以及中英双语 1:1 同构的公开 .kdna 判断资产 v1.0.3（CC BY-NC-SA 4.0 非商业署名共享，保留独家商业版权）。',
       notFoundTitle: '页面未找到 (404) · 极简沟通 Atomspeak',
       navLabel: '主导航',
       footerNavLabel: '页脚链接',
@@ -29,7 +29,7 @@
       htmlLang: 'en',
       title: 'Minimalist Communication · Atomspeak — A Judgment & Self-Cultivation System Centered on Choice',
       description:
-        'Official home of Minimalist Communication by Zhang Ling: thirteen years of original work covering the Three Traps, the Three Live Questions, three independent tools, off-stage ACE practice, and the bilingual publicly available .kdna judgment assets v1.0.2 (CC BY-NC-SA 4.0, free for non-commercial use).',
+        'Official home of Minimalist Communication by Zhang Ling: thirteen years of original work covering the Three Traps, the Three Live Questions, three independent tools, off-stage ACE practice, and the bilingual publicly available .kdna judgment assets v1.0.3 (CC BY-NC-SA 4.0, free for non-commercial use).',
       notFoundTitle: 'Page Not Found (404) · Minimalist Communication Atomspeak',
       navLabel: 'Primary',
       footerNavLabel: 'Footer',
