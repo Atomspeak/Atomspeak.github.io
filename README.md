@@ -4,7 +4,7 @@
 > Official bilingual static homepage for *Minimalist Communication* by **Zhang Ling (张零)**.
 
 - **在线访问 / Live Site**：[https://atomspeak.github.io/](https://atomspeak.github.io/)（英文直达：[https://atomspeak.github.io/?lang=en](https://atomspeak.github.io/?lang=en)）
-- **公开判断资产 / Public `.kdna` Judgment Assets (`v1.0.4` · `zh-CN` & `en`)**：[https://github.com/Atomspeak/atomspeak-kdna](https://github.com/Atomspeak/atomspeak-kdna)（[English README](https://github.com/Atomspeak/atomspeak-kdna/blob/main/README.en.md) · `CC BY-NC-SA 4.0` 免费非商业公开共享；底层协议与 `@aikdna/kdna-cli@0.47.7` / `@aikdna/kdna-mcp-server@0.8.11` 属 `Apache-2.0` 开源）
+- **公开判断资产 / Public `.kdna` Judgment Assets (`v1.0.5` · `zh-CN` & `en`)**：[https://github.com/Atomspeak/atomspeak-kdna](https://github.com/Atomspeak/atomspeak-kdna)（[English README](https://github.com/Atomspeak/atomspeak-kdna/blob/main/README.en.md) · `CC BY-NC-SA 4.0` 免费非商业公开共享；底层协议与 `@aikdna/kdna-cli@0.47.7` / `@aikdna/kdna-mcp-server@0.8.11` 属 `Apache-2.0` 开源）
 - **开放格式与阅读器 / KDNA Format & Reader**：[https://aikdna.com/](https://aikdna.com/)（国内镜像：[https://aikdna.cn/](https://aikdna.cn/) · 最新桌面版 [KDNA Reader `v0.3.7-build33`](https://github.com/aikdna/kdna-reader-releases/releases/tag/v0.3.7-build33)）
 
 ---
