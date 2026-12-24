@@ -1,82 +1,64 @@
 <!doctype html>
-<html lang="zh-CN" data-lang="zh">
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>页面未找到 (404) · 极简沟通 Atomspeak</title>
-  <meta name="robots" content="noindex">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <title>Atomspeak · 极简沟通 — Redirecting to atomspeak.com</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://atomspeak.com/">
+  <meta http-equiv="refresh" content="0; url=https://atomspeak.com/">
   <script>
     (function () {
-      var q = new URLSearchParams(window.location.search).get('lang');
-      var saved = null;
-      try { saved = window.localStorage.getItem('atomspeak_lang'); } catch (e) {}
-      var lang = (q === 'en' || q === 'zh') ? q : (saved === 'en' ? 'en' : 'zh');
-      var root = document.documentElement;
-      root.dataset.lang = lang;
-      root.lang = lang === 'en' ? 'en' : 'zh-CN';
+      var target = "https://atomspeak.com/" + (window.location.search || "") + (window.location.hash || "");
+      window.location.replace(target);
     })();
   </script>
-  <link rel="stylesheet" href="/assets/styles.css">
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #111215;
+      color: #f4f4f6;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", sans-serif;
+    }
+    main {
+      max-width: 460px;
+      padding: 32px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-top: 2px solid #638bff;
+      background: #16181d;
+    }
+    .tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: #638bff;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 20px; margin: 0 0 12px; line-height: 1.35; }
+    p { font-size: 14px; line-height: 1.7; color: #b6bccb; margin: 0 0 20px; }
+    a {
+      display: inline-block;
+      padding: 9px 18px;
+      border-radius: 9999px;
+      background: #002fa7;
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    a:hover { background: #0a3ec2; }
+  </style>
 </head>
-<body data-page="404">
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand-link" href="/">
-        <span class="brand-seal" aria-hidden="true">极</span>
-        <span class="brand-wordmark">
-          <span class="brand-primary">
-            <span data-lang-text="zh">极简沟通</span>
-            <span data-lang-text="en">Minimalist Communication</span>
-          </span>
-          <span class="brand-sep" aria-hidden="true">|</span>
-          <span class="brand-sub">Atomspeak</span>
-        </span>
-      </a>
-
-      <button
-        type="button"
-        id="lang-toggle"
-        class="lang-toggle"
-        data-action="toggle-lang"
-        aria-label="Switch page language to English"
-      >EN</button>
-    </div>
-  </header>
-
-  <main class="notfound-main">
-    <div class="container">
-      <p class="notfound-code" aria-hidden="true">404</p>
-      <h1 class="section-title" style="margin-block-start: 1rem;">
-        <span data-lang-text="zh">这个旧路径已经归档，最新体系已迁至新版主页</span>
-        <span data-lang-text="en">This page has moved—explore the current home of Minimalist Communication</span>
-      </h1>
-      <p class="hero-lead" style="margin-block-start: 1.25rem;">
-        <span data-lang-text="zh">《极简沟通》主页已按 2026 年 11 月最新定稿全面重构，并同步免费公开发布中英双语 1:1 同构的 <code>v1.1.0</code> 公开 <code>.kdna</code> 判断资产（<code>CC BY-NC-SA 4.0</code> 非商业署名共享）。请返回主页，或直接前往公开仓库阅读完整判断与演进史。</span>
-        <span data-lang-text="en">The Minimalist Communication homepage has been rebuilt around the 2026-11 calibration alongside the bilingual publicly available <code>v1.1.0</code> <code>.kdna</code> judgment assets (<code>zh-CN</code> &amp; <code>en</code>, <code>CC BY-NC-SA 4.0</code>, free for non-commercial use). Return home or visit the public repository directly.</span>
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="/">
-          <span data-lang-text="zh">返回新版主页</span>
-          <span data-lang-text="en">Return to Homepage</span>
-          <span aria-hidden="true">&rarr;</span>
-        </a>
-        <a
-          class="btn btn-outline"
-          href="https://github.com/Atomspeak/atomspeak-kdna"
-          data-href-zh="https://github.com/Atomspeak/atomspeak-kdna"
-          data-href-en="https://github.com/Atomspeak/atomspeak-kdna/blob/main/README.en.md"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span data-lang-text="zh">前往公开仓库 (Atomspeak/atomspeak-kdna)</span>
-          <span data-lang-text="en">Open English Guide (README.en.md)</span>
-          <span aria-hidden="true">&#8599;</span>
-        </a>
-      </div>
-    </div>
+<body>
+  <main>
+    <div class="tag">ATOMSPEAK · OFFICIAL DOMAIN</div>
+    <h1>极简沟通官网已迁至 atomspeak.com</h1>
+    <p>包含专属模型 Atomspeak-1、六章体系文档、十二篇思想专栏与开源 .kdna v1.1.0。页面正在自动跳转。</p>
+    <a href="https://atomspeak.com/">前往 atomspeak.com →</a>
   </main>
-
-  <script src="/assets/app.js" defer></script>
 </body>
 </html>

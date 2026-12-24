@@ -1,20 +1,13 @@
-/* Self-unregistering cleanup Service Worker to clear legacy cached assets. */
-self.addEventListener('install', () => {
+// Unregister legacy GitHub Pages Service Worker and clear old caches
+self.addEventListener("install", function () {
   self.skipWaiting();
 });
-
-self.addEventListener('activate', (event) => {
+self.addEventListener("activate", function (event) {
   event.waitUntil(
-    (async () => {
-      const keys = await caches.keys();
-      await Promise.all(keys.map((key) => caches.delete(key)));
-      await self.registration.unregister();
-      const clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
-      for (const client of clients) {
-        if ('navigate' in client) {
-          client.navigate(client.url).catch(() => {});
-        }
-      }
-    })()
+    caches.keys().then(function (keys) {
+      return Promise.all(keys.map(function (k) { return caches.delete(k); }));
+    }).then(function () {
+      return self.registration.unregister();
+    })
   );
 });

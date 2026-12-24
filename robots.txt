@@ -1,4 +1,3 @@
 User-agent: *
-Allow: /
-
-Sitemap: https://atomspeak.github.io/sitemap.xml
+Disallow: /
+Sitemap: https://atomspeak.com/sitemap.xml
