@@ -72,6 +72,7 @@ jobs:
           nf_hrefs = re.findall(r'\b(?:href|src|data-href-zh|data-href-en)="([^"]+)"', nf_text)
 
           allowed_exact = {
+              "https://atomspeak.com/",
               "https://atomspeak.github.io/",
               "https://atomspeak.github.io/?lang=en",
               "https://atomspeak.github.io/?lang=zh",
